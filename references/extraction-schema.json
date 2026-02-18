@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Extraction Log",
+  "description": "Log of concepts extracted from source documents during Phase 1 of SKOS distillation.",
+  "type": "object",
+  "required": ["schemeTitle", "sourceDir", "processedDocs", "entries"],
+  "properties": {
+    "schemeTitle": {
+      "type": "string",
+      "description": "Working title for the concept scheme being built."
+    },
+    "sourceDir": {
+      "type": "string",
+      "description": "Path to the directory containing source documents."
+    },
+    "processedDocs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "description": "Filenames of source documents that have been processed."
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["prefLabel", "definition", "sourceRef"],
+        "properties": {
+          "prefLabel": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Preferred label for the extracted concept."
+          },
+          "altLabels": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "default": [],
+            "description": "Alternative labels (synonyms, abbreviations)."
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1,
+            "description": "One-sentence definition of the concept."
+          },
+          "scopeNote": {
+            "type": "string",
+            "description": "Clarifies boundaries — what the concept includes/excludes."
+          },
+          "sourceRef": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Filename of the source document this entry was extracted from."
+          },
+          "relatedTerms": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "default": [],
+            "description": "Other concept labels mentioned alongside this one."
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "Raw concept entries extracted from source documents."
+    }
+  },
+  "additionalProperties": false
+}

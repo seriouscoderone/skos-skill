@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SKOS Taxonomy",
+  "description": "Flat concept map organized by SKOS semantic relationships. Output of Phase 2.",
+  "type": "object",
+  "required": ["conceptScheme", "concepts", "topConcepts"],
+  "properties": {
+    "conceptScheme": {
+      "type": "object",
+      "required": ["id", "title", "description", "created", "sourceDocCount", "conceptCount"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "URL-safe slug identifier for the scheme."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable title."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What this domain covers."
+        },
+        "created": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO 8601 date when the taxonomy was created."
+        },
+        "sourceDocCount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of source documents processed."
+        },
+        "conceptCount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Total number of concepts in the taxonomy."
+        }
+      },
+      "additionalProperties": false
+    },
+    "concepts": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z0-9]+(-[a-z0-9]+)*$": {
+          "type": "object",
+          "required": ["prefLabel", "definition", "depth", "broader", "narrower", "related", "sourceRefs"],
+          "properties": {
+            "prefLabel": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Preferred human-readable label."
+            },
+            "altLabels": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "default": [],
+              "description": "Synonyms, abbreviations, alternate names."
+            },
+            "definition": {
+              "type": "string",
+              "minLength": 1,
+              "description": "One-sentence definition."
+            },
+            "scopeNote": {
+              "type": "string",
+              "description": "Clarifies what this concept is NOT or boundaries of its scope."
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2,
+              "description": "Hierarchy depth: 0=top, 1=mid, 2=leaf."
+            },
+            "broader": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+              "description": "Slugs of parent concepts. Empty for top concepts."
+            },
+            "narrower": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+              "description": "Slugs of child concepts. Empty for leaf concepts."
+            },
+            "related": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+              "description": "Slugs of associatively related concepts."
+            },
+            "sourceRefs": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "description": "Filenames of source documents that mention this concept."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "Map of concept-slug → concept object."
+    },
+    "topConcepts": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Slugs of top-level concepts (depth 0, no broader)."
+    }
+  },
+  "additionalProperties": false
+}
