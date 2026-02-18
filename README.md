@@ -57,6 +57,26 @@ claude install seriouscoderone/skos-skill
 claude install seriouscoderone/skos-skill --scope project
 ```
 
+### From inside Claude Code
+
+If you're already in a Claude Code session, use the `/plugin` slash command:
+
+```
+# Add this repo as a marketplace source
+/plugin marketplace add seriouscoderone/skos-skill
+
+# Install the plugin
+/plugin install skos-distillation-skill@skos-skill
+```
+
+Or use the interactive plugin browser:
+
+```
+/plugin
+```
+
+This opens a UI where you can browse the **Discover** tab, find the skill, and install it.
+
 ### From a local clone
 
 ```bash
@@ -66,11 +86,10 @@ claude install ./skos-skill
 
 ### Verify installation
 
-After installing, start a Claude Code session and check that the skill is available:
+After installing, check that the skill is available:
 
-```bash
-claude
-# Then type: /skos-distillation-skill
+```
+/skos-distillation-skill
 ```
 
 The skill should appear in the `/` slash command menu.
