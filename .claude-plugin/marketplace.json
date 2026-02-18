@@ -1,0 +1,14 @@
+{
+  "name": "skos-skill",
+  "owner": {
+    "name": "seriouscoderone"
+  },
+  "plugins": [
+    {
+      "name": "skos-distillation-skill",
+      "source": "./",
+      "description": "Distills document corpora into SKOS-organized knowledge skills with concept taxonomies, semantic relationships, and quality-validated summaries.",
+      "version": "1.0.0"
+    }
+  ]
+}
