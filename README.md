@@ -45,10 +45,16 @@ Each phase has a quality gate (Python validation script) that must pass before p
 
 ## Installation
 
+This is a [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill distributed as a plugin. You need the Claude Code CLI installed to use it.
+
 ### From GitHub
 
 ```bash
+# Install for your user (available in all projects)
 claude install seriouscoderone/skos-skill
+
+# Or install for a specific project only
+claude install seriouscoderone/skos-skill --scope project
 ```
 
 ### From a local clone
@@ -57,6 +63,17 @@ claude install seriouscoderone/skos-skill
 git clone https://github.com/seriouscoderone/skos-skill.git
 claude install ./skos-skill
 ```
+
+### Verify installation
+
+After installing, start a Claude Code session and check that the skill is available:
+
+```bash
+claude
+# Then type: /skos-distillation-skill
+```
+
+The skill should appear in the `/` slash command menu.
 
 ## Usage
 
