@@ -1,0 +1,6 @@
+{
+  "name": "skos-distillation-skill",
+  "version": "1.0.0",
+  "description": "Distills document corpora into SKOS-organized knowledge skills with concept taxonomies, semantic relationships, and quality-validated summaries.",
+  "skills": "./skills/"
+}
